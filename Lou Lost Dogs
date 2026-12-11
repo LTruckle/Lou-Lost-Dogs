@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lost Dog Location Share</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+button { padding: 12px 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+
+<h2>Help Return This Lost Dog</h2>
+<p>Please tap the button below to share your location with the owner.</p>
+
+<button onclick="getLocation()">Share My Location</button>
+
+<p id="status"></p>
+
+<script>
+function getLocation() {
+const status = document.getElementById("status");
+
+if (!navigator.geolocation) {
+status.textContent = "Your device cannot provide location.";
+return;
+}
+
+status.textContent = "Requesting your location…";
+
+navigator.geolocation.getCurrentPosition(success, error, {
+enableHighAccuracy: true,
+timeout: 10000
+});
+}
+
+function success(position) {
+const lat = position.coords.latitude;
+const lng = position.coords.longitude;
+
+const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+const message = encodeURIComponent(
+`I found your dog. My location is: ${mapsLink}`
+);
+
+const smsLink = `sms:+447748291290?body=${message}`;
+
+document.getElementById("status").innerHTML =
+"Opening your text message app…";
+
+window.location.href = smsLink;
+}
+
+function error() {
+document.getElementById("status").textContent =
+"Unable to get your location. Please text the owner directly.";
+}
+</script>
+
+</body>
+</html> 
